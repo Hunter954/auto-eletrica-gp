@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Admin | Auto Elétrica GP{% endblock %}
+{% block content %}
+<main class="admin-page"><form class="admin-login" method="post"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo"><h1>Painel Admin</h1><input name="username" placeholder="Usuário" value="admin" required><input name="password" type="password" placeholder="Senha" required><button class="btn btn-primary" type="submit">Entrar</button><small>Defina ADMIN_PASSWORD nas variáveis de ambiente.</small></form></main>
+{% endblock %}

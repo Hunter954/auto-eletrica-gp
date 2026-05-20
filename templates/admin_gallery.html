@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Galeria | Auto Elétrica GP{% endblock %}
+{% block content %}
+<main class="admin-page admin-layout"><aside class="admin-sidebar"><h2>Admin</h2><a href="{{ url_for('admin_dashboard') }}">Dados da empresa</a><a href="{{ url_for('admin_gallery') }}">Galeria</a><a href="{{ url_for('admin_leads') }}">Leads</a><a href="{{ url_for('admin_logout') }}">Sair</a></aside><section class="admin-panel"><h1>Galeria</h1><form method="post" enctype="multipart/form-data" class="upload-form"><input type="file" name="image" accept="image/jpeg,image/png,image/webp" required><button class="btn btn-primary" type="submit">Enviar imagem</button></form><div class="admin-gallery-grid">{% for img in images %}<div><img src="{{ img.image_url }}" alt="{{ img.original_name }}"><form method="post" action="{{ url_for('delete_gallery', image_id=img.id) }}"><button type="submit">Excluir</button></form></div>{% else %}<p>Nenhuma imagem enviada.</p>{% endfor %}</div></section></main>
+{% endblock %}

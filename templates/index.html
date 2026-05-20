@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="hero" id="inicio">
+  {% if business.hero_video_url %}
+    <video class="hero-video" autoplay muted loop playsinline poster="{{ url_for('static', filename='img/logo.png') }}"><source src="{{ business.hero_video_url }}"></video>
+  {% else %}
+    <div class="hero-placeholder"><div class="energy-line"></div><i class="fa-solid fa-car-side"></i></div>
+  {% endif %}
+  <div class="hero-overlay"></div>
+  <div class="hero-content reveal">
+    <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Há mais de 13 anos na Tri-fronteira</span>
+    <h1>Auto Elétrica <span>Soluções Automotivas</span></h1>
+    <p class="subtitle">Diagnóstico elétrico, manutenção e soluções automotivas com agilidade, precisão e confiança.</p>
+    <p class="hero-text">Atendimento especializado para problemas elétricos, bateria, alternador, motor de partida, iluminação, injeção eletrônica, ar-condicionado e sistemas automotivos.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ wa_link('Olá, vim pelo site da Auto Elétrica GP e quero falar com um especialista.') }}" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chamar no WhatsApp</a>
+      <a class="btn btn-secondary" href="#servicos">Ver serviços</a>
+    </div>
+    <div class="trust-badges">
+      <span>Diagnóstico preciso</span><span>Atendimento rápido</span><span>Profissionais especializados</span><span>Orçamento sem compromisso</span>
+    </div>
+  </div>
+</header>
+
+<section class="section problems" id="problemas">
+  <div class="section-head reveal"><span class="eyebrow">Alerta no painel?</span><h2>Seu carro apresentou algum desses problemas?</h2></div>
+  <div class="grid problem-grid">
+    {% for icon, title in problems %}<div class="card reveal"><i class="fa-solid {{ icon }}"></i><h3>{{ title }}</h3></div>{% endfor %}
+  </div>
+  <div class="center-cta reveal"><p>Evite ficar na mão. Fale com um especialista agora.</p><a class="btn btn-primary" href="{{ wa_link('Olá, preciso resolver um problema elétrico no meu veículo.') }}" target="_blank">Quero resolver meu problema</a></div>
+</section>
+
+<section class="section services" id="servicos">
+  <div class="section-head reveal"><span class="eyebrow">Serviços</span><h2>Serviços especializados em auto elétrica</h2><p>Diagnóstico confiável, solução clara e execução responsável.</p></div>
+  <div class="grid service-grid">
+    {% for icon, title, desc in services %}
+    <article class="service-card reveal"><i class="fa-solid {{ icon }}"></i><h3>{{ title }}</h3><p>{{ desc }}</p><a href="{{ wa_link('Olá, quero solicitar orçamento para: ' ~ title) }}" target="_blank">Solicitar orçamento</a></article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section split" id="diferenciais">
+  <div class="split-text reveal"><span class="eyebrow">Diferenciais</span><h2>Por que escolher a {{ business.company_name }}?</h2><p>Na Soluções Automotivas, cada detalhe importa. Trabalhamos com diagnóstico técnico, atendimento direto e soluções eficientes para que você volte a dirigir com segurança.</p><a class="btn btn-primary" href="{{ wa_link('Olá, quero um diagnóstico para meu veículo.') }}" target="_blank">Quero um diagnóstico</a></div>
+  <div class="differentials reveal">{% for item in differentials %}<div><i class="fa-solid fa-circle-check"></i>{{ item }}</div>{% endfor %}</div>
+</section>
+
+<section class="section steps">
+  <div class="section-head reveal"><span class="eyebrow">Como funciona</span><h2>Atendimento simples, rápido e sem complicação</h2></div>
+  <div class="steps-line">
+    {% for step in ['Você chama no WhatsApp', 'Explica o problema do veículo', 'Nossa equipe faz a avaliação', 'Você recebe o orçamento', 'O serviço é realizado com segurança'] %}
+    <div class="step reveal"><b>{{ loop.index }}</b><p>{{ step }}</p></div>
+    {% endfor %}
+  </div>
+  <div class="center-cta reveal"><a class="btn btn-primary" href="{{ wa_link('Olá, quero começar meu atendimento pelo WhatsApp.') }}" target="_blank">Comece agora pelo WhatsApp</a></div>
+</section>
+
+<section class="section reviews" id="avaliacoes">
+  <div class="section-head reveal"><span class="eyebrow">Google Meu Negócio</span><h2>Avaliações reais de clientes que confiaram na Soluções Automotivas</h2><p>{{ business.rating }} • {{ business.reviews_count }}</p></div>
+  <div class="grid review-grid">
+    {% for r in reviews %}<div class="review-card reveal"><div class="stars">★★★★★</div><p>“{{ r.comment }}”</p><strong>{{ r.customer_name }}</strong><small>{{ r.source }}</small></div>{% endfor %}
+  </div>
+</section>
+
+<section class="section business-info">
+  <div class="business-card reveal">
+    <h2>{{ business.company_name }}</h2><p>{{ business.description }}</p>
+    <ul><li><i class="fa-solid fa-location-dot"></i>{{ business.address }}</li><li><i class="fa-solid fa-phone"></i>{{ business.phone }}</li><li><i class="fa-solid fa-clock"></i>{{ business.opening_hours }}</li><li><i class="fa-solid fa-star"></i>{{ business.rating }} • {{ business.reviews_count }}</li></ul>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ wa_link() }}" target="_blank">Link para WhatsApp</a><a class="btn btn-secondary" href="{{ business.google_maps_link }}" target="_blank">Rotas no Google Maps</a></div>
+  </div>
+</section>
+
+<section class="section gallery" id="galeria">
+  <div class="section-head reveal"><span class="eyebrow">Galeria</span><h2>Oficina, serviços e bastidores</h2><p>As imagens podem ser enviadas pelo painel administrativo.</p></div>
+  <div class="gallery-grid">
+    {% for image in gallery %}<img class="reveal" src="{{ image.image_url }}" alt="{{ image.original_name }}" loading="lazy">{% else %}<div class="empty-gallery reveal">Envie imagens pelo painel admin para aparecerem aqui.</div>{% endfor %}
+  </div>
+</section>
+
+<section class="section quote" id="orcamento">
+  <div class="quote-box reveal"><div><span class="eyebrow">Orçamento</span><h2>Solicite um orçamento</h2><p>Seu carro não liga, apresentou pane elétrica ou acendeu luz no painel? Envie os dados e fale direto no WhatsApp com a equipe.</p></div>
+  <form action="{{ url_for('create_lead') }}" method="post" class="quote-form">
+    <input name="name" placeholder="Nome" required><input name="phone" placeholder="Telefone / WhatsApp" required>
+    <input name="car_model" placeholder="Modelo do carro" required><input name="car_year" placeholder="Ano" required>
+    <textarea name="problem" placeholder="Problema apresentado" required></textarea><button class="btn btn-primary" type="submit">Enviar e abrir WhatsApp</button>
+  </form></div>
+</section>
+
+<section class="section location">
+  <div class="section-head reveal"><span class="eyebrow">Localização</span><h2>Estamos prontos para atender você</h2><p>{{ business.address }}</p></div>
+  <div class="map-wrap reveal">{% if business.google_maps_embed %}{{ business.google_maps_embed|safe }}{% else %}<iframe loading="lazy" src="https://www.google.com/maps?q=Av.%20Bras%C3%ADlia%2C%20110%20-%20Centro%2C%20Barrac%C3%A3o%20-%20PR&output=embed"></iframe>{% endif %}</div>
+  <div class="center-cta reveal"><a class="btn btn-secondary" href="{{ business.google_maps_link }}" target="_blank">Como chegar</a><a class="btn btn-primary" href="{{ wa_link() }}" target="_blank">WhatsApp</a></div>
+</section>
+
+<footer class="footer"><div><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Auto Elétrica GP"><p>{{ business.description }}</p></div><div><h3>Links rápidos</h3><a href="#servicos">Serviços</a><a href="#orcamento">Orçamento</a><a href="#galeria">Galeria</a></div><div><h3>Contato</h3><p>{{ business.phone }}</p><p>{{ business.address }}</p></div><small>© 2026 Auto Elétrica Soluções Automotivas. Todos os direitos reservados.</small></footer>
+{% endblock %}

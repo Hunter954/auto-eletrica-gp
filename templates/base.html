@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Auto Elétrica GP | Soluções Automotivas{% endblock %}</title>
+  <meta name="description" content="Auto Elétrica GP em Barracão-PR. Diagnóstico elétrico automotivo, bateria, alternador, partida, scanner, ar-condicionado e soluções automotivas.">
+  <meta property="og:title" content="Auto Elétrica GP | Soluções Automotivas">
+  <meta property="og:description" content="Diagnóstico na hora, peças de qualidade e garantia em cada serviço.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ url_for('static', filename='img/logo.png', _external=True) }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="Auto Elétrica GP"></a>
+    <button class="menu-toggle" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-links">
+      <a href="{{ url_for('index') }}#servicos">Serviços</a>
+      <a href="{{ url_for('index') }}#diferenciais">Diferenciais</a>
+      <a href="{{ url_for('index') }}#avaliacoes">Avaliações</a>
+      <a href="{{ url_for('index') }}#orcamento">Orçamento</a>
+      <a class="nav-cta" href="{{ wa_link() }}" target="_blank">WhatsApp</a>
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  <a class="floating-whatsapp" href="{{ wa_link() }}" target="_blank"><i class="fa-brands fa-whatsapp"></i><span>Fale agora pelo WhatsApp</span></a>
+  <a class="mobile-bottom-cta" href="{{ wa_link('Olá, vim pelo site e quero solicitar um orçamento.') }}" target="_blank">Solicitar orçamento</a>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

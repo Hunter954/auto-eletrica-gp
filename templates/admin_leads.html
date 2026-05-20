@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Leads | Auto Elétrica GP{% endblock %}
+{% block content %}
+<main class="admin-page admin-layout"><aside class="admin-sidebar"><h2>Admin</h2><a href="{{ url_for('admin_dashboard') }}">Dados da empresa</a><a href="{{ url_for('admin_gallery') }}">Galeria</a><a href="{{ url_for('admin_leads') }}">Leads</a><a href="{{ url_for('admin_logout') }}">Sair</a></aside><section class="admin-panel"><h1>Leads recebidos</h1><div class="lead-list">{% for lead in leads %}<article><strong>{{ lead.name }}</strong><p>{{ lead.phone }} • {{ lead.car_model }}/{{ lead.car_year }}</p><p>{{ lead.problem }}</p><small>{{ lead.created_at.strftime('%d/%m/%Y %H:%M') }}</small><form method="post" action="{{ url_for('delete_lead', lead_id=lead.id) }}"><button>Excluir</button></form></article>{% else %}<p>Nenhum lead ainda.</p>{% endfor %}</div></section></main>
+{% endblock %}
